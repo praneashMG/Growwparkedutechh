@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Growwpark EduTech</title>
+
+  <!-- ✅ FAVICON -->
+  <link rel="icon" type="image/x-icon" href="images/growwpark_logo.ico">
+  <link rel="shortcut icon" href="images/growwpark_logo.ico">
+  
+  <!-- Tailwind CSS CDN -->
+ <script src="https://cdn.tailwindcss.com"></script>
+
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom Tailwind Config & Animations -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          screens: {
+            'desktop': '1367px',
+          },
+          colors: {
+            purple: {
+              DEFAULT: '#8E44AD',
+              dark: '#6C2E8C',
+              light: '#A569BD',
+              pale: '#F4EAFB',
+            },
+            teal: {
+              DEFAULT: '#1ABC9C',
+              dark: '#16A085',
+              light: '#48C9B0',
+              pale: '#E8F8F5',
+            },
+            darkgrey: {
+              DEFAULT: '#1D1D1B',
+              light: '#333333',
+              lighter: '#666666',
+            },
+            offwhite: '#F8F9FA',
+            lightgrey: '#E5E5E5',
+            textprimary: '#1D1D1B',
+            textsecondary: '#333333',
+            textbody: '#666666',
+            textmuted: '#999999',
+            border: '#E5E5E5',
+          },
+          animation: {
+            'pulse-slow': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s infinite ease-in-out',
+            'fadeInUp': 'fadeInUp 0.8s ease-out',
+            'fadeInLeft': 'fadeInLeft 0.8s ease-out',
+            'fadeInRight': 'fadeInRight 0.8s ease-out',
+            'glow': 'glow 2s ease-in-out infinite',
+            'zoomIn': 'zoomIn 1s ease-out',
+            'slideInLeft': 'slideInLeft 1s ease-out',
+            'slideInRight': 'slideInRight 1s ease-out',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-20px)' }
+            },
+            fadeInUp: {
+              'from': { opacity: '0', transform: 'translateY(30px)' },
+              'to': { opacity: '1', transform: 'translateY(0)' }
+            },
+            fadeInLeft: {
+              'from': { opacity: '0', transform: 'translateX(-50px)' },
+              'to': { opacity: '1', transform: 'translateX(0)' }
+            },
+            fadeInRight: {
+              'from': { opacity: '0', transform: 'translateX(50px)' },
+              'to': { opacity: '1', transform: 'translateX(0)' }
+            },
+            glow: {
+              '0%, 100%': { boxShadow: '0 10px 30px rgba(26, 188, 156, 0.3)' },
+              '50%': { boxShadow: '0 10px 50px rgba(26, 188, 156, 0.6)' }
+            },
+            zoomIn: {
+              'from': { opacity: '0', transform: 'scale(0.8)' },
+              'to': { opacity: '1', transform: 'scale(1)' }
+            },
+            slideInLeft: {
+              'from': { opacity: '0', transform: 'translateX(-50px)' },
+              'to': { opacity: '1', transform: 'translateX(0)' }
+            },
+            slideInRight: {
+              'from': { opacity: '0', transform: 'translateX(50px)' },
+              'to': { opacity: '1', transform: 'translateX(0)' }
+            }
+          },
+          boxShadow: {
+            'teal': '0 10px 30px rgba(26, 188, 156, 0.2)',
+            'teal-lg': '0 20px 40px rgba(26, 188, 156, 0.3)',
+            'purple': '0 10px 30px rgba(142, 68, 173, 0.2)',
+            'purple-lg': '0 20px 40px rgba(142, 68, 173, 0.3)',
+          },
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    [data-theme="dark"] {
+      --tw-bg-opacity: 1;
+      background-color: rgb(29 29 27 / var(--tw-bg-opacity));
+    }
+    
+    /* ===== HAMBURGER STYLES ===== */
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      z-index: 10012;
+      position: relative;
+    }
+
+    .hamburger span {
+      display: block;
+      background: #1ABC9C;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    @media (min-width: 1367px) and (orientation: landscape) {
+      .hamburger {
+        display: none !important;
+      }
+    }
+
+    .hamburger.active {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ===== ACTIVE PAGE HIGHLIGHTING ===== */
+    .nav-link.active {
+      color: #1ABC9C !important;
+      font-weight: 700;
+      position: relative;
+    }
+
+    /* ✅ MOBILE DROPDOWN TOGGLE ACTIVE STATE */
+    .mobile-dropdown-toggle.active {
+      color: #1ABC9C !important;
+      font-weight: 700;
+      position: relative;
+    }
+
+    /* ✅ ACTIVE LINE ON MOBILE/TABLET LEFT SIDE */
+    @media (max-width: 1366px) {
+      .nav-link.active::before,
+      .mobile-dropdown-toggle.active::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 4px;
+        height: 70%;
+        background: #1ABC9C;
+        border-radius: 0 4px 4px 0;
+      }
+    }
+
+    /* ===== DROPDOWN ARROW ===== */
+    .dropdown-arrow {
+      display: inline-block !important;
+      transition: transform 0.3s ease;
+    }
+
+    /* ===== DESKTOP DROPDOWN STYLES (1024px LANDSCAPE & UP) ===== */
+    @media (min-width: 1367px) and (orientation: landscape) {
+      .nav-dropdown {
+        position: relative;
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 220px;
+        background: #ffffff;
+        border-radius: 0.75rem;
+        box-shadow: 0 18px 45px rgba(29, 29, 27, 0.15);
+        border-top: 4px solid #1ABC9C;
+        padding: 0.5rem 0;
+        margin-top: 0.5rem;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+        z-index: 9999;
+        display: block !important;
+      }
+
+      [data-theme="dark"] .dropdown-menu {
+        background: #333333;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8);
+      }
+
+      /* Show dropdown on hover */
+      .nav-dropdown:hover .dropdown-menu,
+      .dropdown-menu:hover {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: translateY(0) !important;
+      }
+
+      .dropdown-menu li {
+        display: block;
+        width: 100%;
+        list-style: none;
+      }
+
+      .dropdown-menu a {
+        display: block;
+        padding: 0.75rem 1.25rem;
+        color: #1D1D1B;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+
+      [data-theme="dark"] .dropdown-menu a {
+        color: #ffffff;
+      }
+
+      .dropdown-menu a:hover {
+        background: rgba(26, 188, 156, 0.1);
+        color: #1ABC9C;
+        padding-left: 1.75rem;
+        border-left: 3px solid #1ABC9C;
+      }
+
+      /* Hide mobile dropdown button on desktop */
+      .mobile-dropdown-toggle {
+        display: none !important;
+      }
+    }
+
+    /* ===== MOBILE/TABLET DROPDOWN STYLES ===== */
+    @media (max-width: 1366px) {
+      /* Hide desktop dropdown menu structure on mobile */
+      .dropdown-menu {
+        position: static !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-in-out;
+      }
+
+      .dropdown-menu.active {
+        max-height: 500px;
+      }
+
+      .dropdown-menu li {
+        list-style: none;
+      }
+
+      .dropdown-menu a {
+        display: block;
+        padding: 0.75rem 1.5rem 0.75rem 2.5rem !important;
+        color: inherit;
+        background: rgba(26, 188, 156, 0.05) !important;
+        border-left: 3px solid transparent !important;
+      }
+
+      .dropdown-menu a:hover {
+        background: rgba(26, 188, 156, 0.1) !important;
+        color: #1ABC9C !important;
+        border-left-color: #1ABC9C !important;
+      }
+
+      /* Active state for dropdown menu items */
+      .dropdown-menu a.active {
+        color: #1ABC9C !important;
+        font-weight: 700;
+        background: rgba(26, 188, 156, 0.1) !important;
+        border-left-color: #1ABC9C !important;
+      }
+    }
+
+    .dropdown-arrow-mobile {
+      transition: transform 0.3s ease;
+    }
+
+    .dropdown-arrow-mobile.rotated {
+      transform: rotate(180deg);
+    }
+
+    .nav-menu {
+      transition: left 0.4s ease;
+      left: -100%;
+    }
+    
+    @media (min-width: 1367px) and (orientation: landscape) {
+      .nav-menu {
+        left: 0 !important;
+        position: static;
+        height: auto;
+        background: transparent;
+      }
+    }
+    
+    .nav-menu.active {
+      left: 0 !important;
+    }
+    
+    [dir="rtl"] .nav-menu {
+      left: auto;
+      right: -100%;
+      transition: right 0.4s ease;
+    }
+    
+    [dir="rtl"] .nav-menu.active {
+      right: 0 !important;
+    }
+    
+    @media (min-width: 1367px) and (orientation: landscape) {
+      [dir="rtl"] .nav-menu {
+        right: 0 !important;
+      }
+    }
+
+    /* 1280x800 LANDSCAPE TABLET OPTIMIZATIONS */
+    @media (min-width: 1024px) and (max-width: 1366px) and (orientation: landscape) {
+      .nav-menu {
+        gap: 1.25rem !important;
+      }
+      
+      .nav-link {
+        font-size: 0.875rem !important;
+        padding: 1.25rem 0 !important;
+      }
+
+      .nav-right {
+        gap: 0.5rem !important;
+      }
+
+      .nav-right a,
+      .nav-right button {
+        font-size: 0.8rem !important;
+        padding: 0.5rem 1rem !important;
+      }
+
+      .nav-right button {
+        width: 36px !important;
+        height: 36px !important;
+      }
+    }
+
+    /* 800x1280 PORTRAIT TABLET OPTIMIZATIONS */
+    @media (min-width: 768px) and (max-width: 1366px) and (orientation: portrait) {
+      .hamburger {
+        display: flex !important;
+      }
+
+      .nav-right {
+        display: none !important;
+      }
+
+      .nav-menu {
+        position: fixed;
+        left: -100%;
+        transition: left 0.4s ease;
+      }
+
+      .nav-menu.active {
+        left: 0 !important;
+      }
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: #1ABC9C;
+      border-radius: 2px;
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(142, 68, 173, 0.3);
+    }
+
+    .hero-image-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(26, 188, 156, 0.1), transparent);
+      animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    .support-overlay {
+      background: linear-gradient(90deg, rgba(29, 29, 27, 0.95) 0%, rgba(29, 29, 27, 0.80) 50%, rgba(29, 29, 27, 0.60) 100%);
+    }
+
+    [data-theme="dark"] .support-overlay {
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.98) 0%, rgba(29, 29, 27, 0.90) 50%, rgba(29, 29, 27, 0.75) 100%);
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-top: 68px;
+    }
+
+  </style>
+</head>
+
+<body class="font-sans leading-relaxed text-textbody overflow-x-hidden bg-white dark:bg-darkgrey dark:text-textmuted transition-all duration-300">
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="fixed top-0 left-0 right-0 z-[10010] bg-white dark:bg-darkgrey shadow-lg border-b border-lightgrey dark:border-darkgrey-light">
+
+    <div class="max-w-[1400px] mx-auto flex justify-between items-center px-4 sm:px-6 lg:px-8 py-3">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2 sm:gap-3 py-2 no-underline group">
+       
+        <div class="flex flex-col">
+          <div class="text-textprimary dark:text-white text-lg sm:text-2xl font-bold leading-tight">Growwpark</div>
+          <div class="text-purple text-xs sm:text-sm font-normal">EduTech</div>
+        </div>
+      </a>
+
+      <!-- Nav Menu -->
+      <ul id="navMenu"
+          class="nav-menu list-none desktop:flex items-center gap-4 desktop:gap-6 xl:gap-8 m-0 fixed desktop:static top-0 w-full desktop:w-auto h-screen desktop:h-auto bg-offwhite dark:bg-textsecondary desktop:bg-transparent flex-col desktop:flex-row justify-start desktop:justify-center p-0 overflow-y-auto desktop:overflow-visible z-[10011] shadow-xl desktop:shadow-none fixed w-full">
+
+        <!-- Mobile/Tablet Portrait header -->
+        <div class="mobile-menu-header flex desktop:hidden justify-between items-center p-4 sm:p-5 bg-white dark:bg-darkgrey border-b border-purple/20 w-full gap-3 ">
+          <div class="text-textprimary dark:text-white text-base sm:text-lg font-black flex items-center gap-2">
+            🎓 Growwpark EduTech
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="darkModeToggleMobile"
+                    class="w-9 h-9 bg-transparent border border-teal/30 text-teal rounded-lg flex items-center justify-center cursor-pointer transition-all text-base hover:bg-teal/10 hover:scale-110">
+              <i id="darkModeIconMobile" class="fas fa-moon"></i>
+            </button>
+            <button id="rtlToggleMobile"
+                    class="w-9 h-9 bg-transparent border border-teal/30 text-teal rounded-lg flex items-center justify-center cursor-pointer transition-all text-base hover:bg-teal/10 hover:scale-110">
+              <i class="fas fa-align-right"></i>
+            </button>
+            <button id="closeMenu"
+                    class="close-menu w-9 h-9 bg-teal/20 border-2 border-teal text-teal rounded-lg cursor-pointer flex items-center justify-center transition-all duration-300 hover:bg-teal hover:text-white hover:rotate-90 hover:scale-110">
+              <i class="fas fa-times text-xl"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Home dropdown (Desktop hover, Mobile click) -->
+        <li class="nav-item nav-dropdown relative w-full lg:w-auto border-b border-lightgrey desktop:border-none desktop:h-full desktop:flex desktop:items-center">
+          <!-- Desktop Link -->
+          <a href="javascript:void(0);"
+             class="nav-link hidden desktop:flex items-center gap-1 text-textprimary dark:text-white no-underline py-4 sm:py-5 desktop:py-6 px-4 sm:px-6 desktop:px-0 font-medium text-base transition-all duration-300 relative hover:text-teal w-full" 
+             data-page="home">
+            Home
+            <span class="dropdown-arrow text-xs">▼</span>
+          </a>
+
+          <!-- Mobile Button -->
+          <button class="mobile-dropdown-toggle desktop:hidden w-full flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5 text-textprimary dark:text-white font-medium text-base hover:bg-teal/5 transition-colors"
+                  data-target="homeDropdown"
+                  data-page="home">
+            <span>Home</span>
+            <i class="fas fa-chevron-down text-xs dropdown-arrow-mobile"></i>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <ul class="dropdown-menu desktop:absolute desktop:top-full desktop:left-0" id="homeDropdown">
+            <li>
+              <a href="index.html"
+                 class="block py-2 sm:py-3 px-4 sm:px-6 text-textprimary dark:text-white no-underline transition-all font-medium"
+                 data-page="home">
+                Home Page 1
+              </a>
+            </li>
+            <li>
+              <a href="home-page-2.html"
+                 class="block py-2 sm:py-3 px-4 sm:px-6 text-textprimary dark:text-white no-underline transition-all font-medium"
+                 data-page="home">
+                Home Page 2
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- About -->
+        <li class="nav-item w-full desktop:w-auto border-b border-lightgrey desktop:border-none relative desktop:h-full desktop:flex desktop:items-center">
+          <a href="about.html"
+             class="nav-link text-textprimary dark:text-white no-underline py-4 sm:py-5 desktop:py-6 px-4 sm:px-6 desktop:px-0 flex items-center font-medium text-base transition-all relative hover:text-teal w-full" data-page="about">
+            About
+          </a>
+        </li>
+
+        <!-- Courses -->
+        <li class="nav-item w-full desktop:w-auto border-b border-lightgrey desktop:border-none relative desktop:h-full desktop:flex desktop:items-center">
+          <a href="courses.html"
+             class="nav-link text-textprimary dark:text-white no-underline py-4 sm:py-5 desktop:py-6 px-4 sm:px-6 desktop:px-0 flex items-center font-medium text-base transition-all relative hover:text-teal w-full" data-page="courses">
+            Courses
+          </a>
+        </li>
+        
+        <li class="nav-item w-full desktop:w-auto border-b border-lightgrey desktop:border-none relative desktop:h-full desktop:flex desktop:items-center">
+          <a href="pricing.html"
+             class="nav-link text-textprimary dark:text-white no-underline py-4 sm:py-5 desktop:py-6 px-4 sm:px-6 desktop:px-0 flex items-center font-medium text-base transition-all relative hover:text-teal w-full" data-page="pricing">
+            Pricing
+          </a>
+        </li>
+        
+        <li class="nav-item w-full desktop:w-auto border-b border-lightgrey desktop:border-none relative desktop:h-full desktop:flex desktop:items-center">
+          <a href="blog.html"
+             class="nav-link text-textprimary dark:text-white no-underline py-4 sm:py-5 desktop:py-6 px-4 sm:px-6 desktop:px-0 flex items-center font-medium text-base transition-all relative hover:text-teal w-full" data-page="blog">
+            Blog
+          </a>
+        </li>
+        
+        <li class="nav-item w-full desktop:w-auto border-b border-lightgrey desktop:border-none relative desktop:h-full desktop:flex desktop:items-center">
+          <a href="faq.html"
+             class="nav-link text-textprimary dark:text-white no-underline py-4 sm:py-5 desktop:py-6 px-4 sm:px-6 desktop:px-0 flex items-center font-medium text-base transition-all relative hover:text-teal w-full" data-page="faq">
+            FAQ
+          </a>
+        </li>
+        
+        <li class="nav-item w-full desktop:w-auto border-b border-lightgrey desktop:border-none relative desktop:h-full desktop:flex desktop:items-center">
+          <a href="contact.html"
+             class="nav-link text-textprimary dark:text-white no-underline py-4 sm:py-5 desktop:py-6 px-4 sm:px-6 desktop:px-0 flex items-center font-medium text-base transition-all relative hover:text-teal w-full" data-page="contact">
+            Contact
+          </a>
+        </li>
+
+        <!-- Dashboard dropdown (Desktop hover, Mobile click) -->
+        <li class="nav-item nav-dropdown relative w-full lg:w-auto border-b border-lightgrey desktop:border-none desktop:h-full desktop:flex desktop:items-center">
+          <!-- Desktop Link -->
+          <a href="javascript:void(0);"
+             class="nav-link hidden desktop:flex items-center gap-1 text-textprimary dark:text-white no-underline py-4 sm:py-5 desktop:py-6 px-4 sm:px-6 desktop:px-0 font-medium text-base transition-all duration-300 relative hover:text-teal w-full" 
+             data-page="dashboard">
+            Dashboard
+            <span class="dropdown-arrow text-xs">▼</span>
+          </a>
+
+          <!-- Mobile Button -->
+          <button class="mobile-dropdown-toggle desktop:hidden w-full flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5 text-textprimary dark:text-white font-medium text-base hover:bg-teal/5 transition-colors"
+                  data-target="dashboardDropdown"
+                  data-page="dashboard">
+            <span>Dashboard</span>
+            <i class="fas fa-chevron-down text-xs dropdown-arrow-mobile"></i>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <ul class="dropdown-menu desktop:absolute desktop:top-full desktop:left-0" id="dashboardDropdown">
+            <li>
+              <a href="user-dashboard.html"
+                 class="block py-2 sm:py-3 px-4 sm:px-6 text-textprimary dark:text-white no-underline transition-all font-medium"
+                 data-page="dashboard">
+                <i class="fas fa-user mr-2"></i>User
+              </a>
+            </li>
+            <li>
+              <a href="admin-dashboard.html"
+                 class="block py-2 sm:py-3 px-4 sm:px-6 text-textprimary dark:text-white no-underline transition-all font-medium"
+                 data-page="dashboard">
+                <i class="fas fa-user-shield mr-2"></i>Admin
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Right buttons -->
+        <div class="nav-right hidden desktop:flex w-auto items-center gap-3 xl:gap-4">
+          <button id="darkModeToggle"
+                  class="w-10 h-10 bg-transparent border-none text-textprimary dark:text-white rounded-lg flex items-center justify-center cursor-pointer transition-all text-lg hover:bg-teal/10 hover:text-teal hover:scale-110">
+            <i id="darkModeIcon" class="fas fa-moon"></i>
+          </button>
+          <button id="rtlToggle"
+                  class="w-10 h-10 bg-transparent border-none text-textprimary dark:text-white rounded-lg flex items-center justify-center cursor-pointer transition-all text-lg hover:bg-teal/10 hover:text-teal hover:scale-110">
+            <i class="fas fa-align-right"></i>
+          </button>
+         
+          <a href="login.html?tab=register"
+             class="bg-teal border-2 border-teal text-white py-2.5 px-5 desktop:px-6 rounded-lg font-bold no-underline transition-all flex items-center justify-center gap-2 hover:bg-teal-dark hover:border-teal-dark hover:-translate-y-1 hover:shadow-teal-lg text-sm desktop:text-base whitespace-nowrap">
+            <i class="fas fa-rocket"></i>Get Started
+          </a>
+        </div>
+
+        <!-- Login/Register buttons (Mobile) -->
+        <div class="w-full flex desktop:hidden flex-col gap-3 p-4 sm:p-6 mt-auto">
+          <a href="login.html"
+             class="w-full bg-transparent border-2 border-purple text-textprimary dark:text-white py-3 px-6 rounded-lg font-semibold no-underline transition-all flex items-center justify-center gap-2 hover:bg-purple/10 text-base">
+            <i class="fas fa-user"></i>Login
+          </a>
+          <a href="login.html?tab=register"
+             class="w-full bg-teal border-2 border-teal text-white py-3 px-6 rounded-lg font-bold no-underline transition-all flex items-center justify-center gap-2 hover:bg-teal-dark text-base">
+            <i class="fas fa-rocket"></i>Get Started
+          </a>
+        </div>
+      </ul>
+
+      <!-- Hamburger Menu Button -->
+      <button id="hamburger"
+              class="hamburger flex flex-col gap-1 cursor-pointer p-2 bg-transparent border-none">
+        <span class="w-6 h-[3px] sm:w-7 rounded"></span>
+        <span class="w-6 h-[3px] sm:w-7 rounded"></span>
+        <span class="w-6 h-[3px] sm:w-7 rounded"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="tablet-landscape-hero tablet-portrait-hero relative py-12 md:py-16 lg:py-20 xl:py-24 px-4 md:px-6 lg:px-8 xl:px-12 bg-white dark:bg-darkgrey overflow-hidden">
+    
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(circle, #8E44AD 1px, transparent 1px); background-size: 50px 50px;"></div>
+    </div>
+
+    <div class="max-w-[1400px] mx-auto relative z-10">
+      <div class="grid lg:grid-cols-2 gap-8 md:gap-10 lg:gap-12 xl:gap-16 items-center">
+        
+        <!-- LEFT CONTENT -->
+        <div class="animate-fadeInLeft">
+          
+          <!-- Badge -->
+          <div class="inline-flex items-center gap-2 bg-purple-pale dark:bg-purple/20 text-purple px-3 md:px-4 py-1.5 md:py-2 rounded-full border-2 border-purple/30 font-bold mb-4 md:mb-6 text-xs md:text-sm">
+            <i class="fas fa-star text-purple"></i>
+            <span>#1 Learning Platform in India</span>
+          </div>
+
+          <!-- Main Heading -->
+          <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl mb-4 md:mb-6 font-black leading-tight text-textprimary dark:text-white">
+            Transform Your Future with
+            <span class="text-purple relative inline-block">
+              Quality Education
+              <svg class="absolute -bottom-1 md:-bottom-2 left-0 w-full" height="8" viewBox="0 0 200 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 10C50 2 150 2 198 10" stroke="#8E44AD" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </h1>
+
+          <!-- Description -->
+          <p class="hero-description text-base md:text-lg lg:text-xl mb-6 md:mb-8 leading-relaxed text-textbody dark:text-textmuted">
+            Master new skills with expert instructors from anywhere in the world. Join 50,000+ students already learning on our premium platform.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap gap-3 md:gap-4 mb-6 md:mb-10">
+            <a href="courses.html"
+               class="relative overflow-hidden bg-teal text-white py-3 md:py-4 px-6 md:px-8 rounded-full text-sm md:text-base font-bold no-underline transition-all duration-300 inline-flex items-center gap-2 md:gap-3 hover:bg-teal-dark hover:scale-105 hover:shadow-teal-lg group">
+              <i class="fas fa-rocket text-base md:text-lg"></i>
+              <span>Explore Courses</span>
+              <i class="fas fa-arrow-right text-xs md:text-sm transition-transform duration-300 group-hover:translate-x-1"></i>
+            </a>
+            <a href="login.html"
+               class="relative overflow-hidden bg-transparent border-2 border-purple text-purple py-3 md:py-4 px-6 md:px-8 rounded-full text-sm md:text-base font-bold no-underline transition-all duration-300 inline-flex items-center gap-2 md:gap-3 hover:bg-purple hover:text-white hover:scale-105">
+              <i class="fas fa-play-circle text-base md:text-lg"></i>
+              <span>Watch Demo</span>
+            </a>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="flex flex-wrap items-center gap-4 md:gap-6">
+            <div class="flex items-center gap-2">
+              <div class="flex -space-x-2">
+                <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-purple flex items-center justify-center text-white font-bold border-2 border-white dark:border-darkgrey text-xs md:text-sm">A</div>
+                <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-purple-dark flex items-center justify-center text-white font-bold border-2 border-white dark:border-darkgrey text-xs md:text-sm">B</div>
+                <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-teal flex items-center justify-center text-white font-bold border-2 border-white dark:border-darkgrey text-xs md:text-sm">C</div>
+              </div>
+              <div>
+                <div class="flex gap-0.5 md:gap-1 mb-1">
+                  <i class="fas fa-star text-teal text-xs"></i>
+                  <i class="fas fa-star text-teal text-xs"></i>
+                  <i class="fas fa-star text-teal text-xs"></i>
+                  <i class="fas fa-star text-teal text-xs"></i>
+                  <i class="fas fa-star text-teal text-xs"></i>
+                </div>
+                <p class="text-xs text-textmuted dark:text-textmuted font-semibold">4.9/5 from 5,000+ reviews</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT IMAGE -->
+        <div class="animate-fadeInRight">
+          <div class="hero-image-wrapper relative animate-float">
+            <img src="herosection images/homepage1herobanner.jpg" 
+                 alt="Students Learning" 
+                 class="w-full h-auto rounded-2xl md:rounded-3xl object-cover shadow-2xl"
+                 style="max-height: 500px;">
+            
+            <!-- Floating Card 1 -->
+            <div class="absolute -bottom-4 -left-4 md:-bottom-6 md:-left-6 bg-white dark:bg-textsecondary p-3 md:p-4 rounded-xl md:rounded-2xl shadow-purple-lg border-2 border-purple/30 animate-float" style="animation-delay: 0.5s;">
+              <div class="flex items-center gap-2 md:gap-3">
+                <div class="w-10 h-10 md:w-12 md:h-12 bg-teal rounded-full flex items-center justify-center">
+                  <i class="fas fa-users text-white text-base md:text-xl"></i>
+                </div>
+                <div>
+                  <p class="text-xl md:text-2xl font-black text-textprimary dark:text-white">50K+</p>
+                  <p class="text-xs text-textmuted dark:text-textmuted font-semibold">Active Students</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Card 2 -->
+            <div class="absolute -top-4 -right-4 md:-top-6 md:-right-6 bg-white dark:bg-textsecondary p-3 md:p-4 rounded-xl md:rounded-2xl shadow-teal-lg border-2 border-teal/30 animate-float" style="animation-delay: 1s;">
+              <div class="flex items-center gap-2 md:gap-3">
+                <div class="w-10 h-10 md:w-12 md:h-12 bg-purple rounded-full flex items-center justify-center">
+                  <i class="fas fa-certificate text-white text-base md:text-xl"></i>
+                </div>
+                <div>
+                  <p class="text-xl md:text-2xl font-black text-textprimary dark:text-white">500+</p>
+                  <p class="text-xs text-textmuted dark:text-textmuted font-semibold">Courses</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATS SECTION BELOW -->
+      <div class="tablet-landscape-stats tablet-portrait-stats grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mt-12 md:mt-16 lg:mt-20 animate-fadeInUp" style="animation-delay: 0.4s;">
+        
+        <!-- Stat 1 -->
+        <div class="text-center p-4 md:p-6 bg-purple-pale dark:bg-textsecondary rounded-xl md:rounded-2xl border-2 border-purple/20 transition-all duration-300 hover:-translate-y-2 hover:shadow-purple">
+          <div class="w-12 h-12 md:w-16 md:h-16 bg-purple rounded-full flex items-center justify-center mx-auto mb-3 md:mb-4">
+            <i class="fas fa-graduation-cap text-white text-lg md:text-2xl"></i>
+          </div>
+          <h3 class="text-2xl md:text-3xl lg:text-4xl font-black text-purple mb-1 md:mb-2">50K+</h3>
+          <p class="text-xs md:text-sm text-textbody dark:text-textmuted font-semibold">Happy Students</p>
+        </div>
+
+        <!-- Stat 2 -->
+        <div class="text-center p-4 md:p-6 bg-teal-pale dark:bg-textsecondary rounded-xl md:rounded-2xl border-2 border-teal/20 transition-all duration-300 hover:-translate-y-2 hover:shadow-teal">
+          <div class="w-12 h-12 md:w-16 md:h-16 bg-teal rounded-full flex items-center justify-center mx-auto mb-3 md:mb-4">
+            <i class="fas fa-book-open text-white text-lg md:text-2xl"></i>
+          </div>
+          <h3 class="text-2xl md:text-3xl lg:text-4xl font-black text-teal mb-1 md:mb-2">500+</h3>
+          <p class="text-xs md:text-sm text-textbody dark:text-textmuted font-semibold">Expert Courses</p>
+        </div>
+
+        <!-- Stat 3 -->
+        <div class="text-center p-4 md:p-6 bg-purple-pale dark:bg-textsecondary rounded-xl md:rounded-2xl border-2 border-purple/20 transition-all duration-300 hover:-translate-y-2 hover:shadow-purple">
+          <div class="w-12 h-12 md:w-16 md:h-16 bg-teal-dark rounded-full flex items-center justify-center mx-auto mb-3 md:mb-4">
+            <i class="fas fa-chalkboard-teacher text-white text-lg md:text-2xl"></i>
+          </div>
+          <h3 class="text-2xl md:text-3xl lg:text-4xl font-black text-teal mb-1 md:mb-2">150+</h3>
+          <p class="text-xs md:text-sm text-textbody dark:text-textmuted font-semibold">Top Instructors</p>
+        </div>
+
+        <!-- Stat 4 -->
+        <div class="text-center p-4 md:p-6 bg-teal-pale dark:bg-textsecondary rounded-xl md:rounded-2xl border-2 border-teal/20 transition-all duration-300 hover:-translate-y-2 hover:shadow-teal">
+          <div class="w-12 h-12 md:w-16 md:h-16 bg-purple-dark rounded-full flex items-center justify-center mx-auto mb-3 md:mb-4">
+            <i class="fas fa-award text-white text-lg md:text-2xl"></i>
+          </div>
+          <h3 class="text-2xl md:text-3xl lg:text-4xl font-black text-purple mb-1 md:mb-2">98%</h3>
+          <p class="text-xs md:text-sm text-textbody dark:text-textmuted font-semibold">Success Rate</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURED COURSES SECTION ========== -->
+  <section class="py-12 md:py-16 lg:py-20 px-4 md:px-6 lg:px-12 bg-offwhite dark:bg-darkgrey">
+    <h2 class="section-title text-center text-2xl md:text-4xl lg:text-5xl mb-3 md:mb-4 text-textprimary dark:text-white font-black relative inline-block left-1/2 -translate-x-1/2">
+      Featured Courses
+    </h2>
+    <p class="text-center text-textmuted dark:text-textmuted text-sm md:text-base lg:text-xl mb-8 md:mb-12 lg:mb-14 max-w-3xl mx-auto mt-4 md:mt-6 px-4">
+      Explore our most popular courses designed by industry experts
+    </p>
+
+    <div class="tablet-landscape-courses tablet-portrait-courses grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10 max-w-[1400px] mx-auto">
+      
+      <!-- Course Card 1 - Full Stack Development -->
+      <div class="bg-white dark:bg-textsecondary rounded-2xl overflow-hidden shadow-lg border border-lightgrey dark:border-darkgrey-light transition-all duration-300 hover:-translate-y-3 hover:shadow-teal-lg hover:border-teal">
+        <div class="relative h-44 sm:h-48 md:h-56 overflow-hidden">
+          <img src="services image/Full Stack Web Development.jpg" alt="Full Stack Development" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110">
+          <span class="absolute top-4 left-4 bg-teal text-white py-1.5 px-4 rounded-full text-xs sm:text-sm font-bold">Bestseller</span>
+        </div>
+        <div class="p-5 sm:p-6">
+          <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-textprimary dark:text-white mb-3">Full Stack Web Development</h3>
+          <p class="text-sm sm:text-base text-textbody dark:text-textmuted mb-4 sm:mb-5">Learn HTML, CSS, JavaScript, React, Node.js and build real-world projects</p>
+          <div class="flex justify-between items-center border-t-2 border-lightgrey dark:border-darkgrey-light pt-4 sm:pt-5">
+            <span class="text-2xl sm:text-3xl md:text-4xl text-teal font-black">₹4,999</span>
+            <a href="course-details.html?course=fullstack" class="bg-teal text-white py-2 sm:py-2.5 px-4 sm:px-6 rounded-lg font-semibold no-underline transition-all hover:bg-teal-dark hover:-translate-y-1 text-sm sm:text-base">
+              View More
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Card 2 - Python Programming -->
+      <div class="bg-white dark:bg-textsecondary rounded-2xl overflow-hidden shadow-lg border border-lightgrey dark:border-darkgrey-light transition-all duration-300 hover:-translate-y-3 hover:shadow-purple-lg hover:border-purple">
+        <div class="relative h-44 sm:h-48 md:h-56 overflow-hidden">
+          <img src="services image/Python Programming Masterclass.jpg" alt="Python Programming" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110">
+          <span class="absolute top-4 left-4 bg-purple text-white py-1.5 px-4 rounded-full text-xs sm:text-sm font-bold">Popular</span>
+        </div>
+        <div class="p-5 sm:p-6">
+          <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-textprimary dark:text-white mb-3">Python Programming Mastery</h3>
+          <p class="text-sm sm:text-base text-textbody dark:text-textmuted mb-4 sm:mb-5">From basics to advanced Python, data structures, and algorithms</p>
+          <div class="flex justify-between items-center border-t-2 border-lightgrey dark:border-darkgrey-light pt-4 sm:pt-5">
+            <span class="text-2xl sm:text-3xl md:text-4xl text-purple font-black">₹3,999</span>
+            <a href="course-details.html?course=python" class="bg-purple text-white py-2 sm:py-2.5 px-4 sm:px-6 rounded-lg font-semibold no-underline transition-all hover:bg-purple-dark hover:-translate-y-1 text-sm sm:text-base">
+              View More
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Card 3 - Java Programming -->
+      <div class="bg-white dark:bg-textsecondary rounded-2xl overflow-hidden shadow-lg border border-lightgrey dark:border-darkgrey-light transition-all duration-300 hover:-translate-y-3 hover:shadow-teal-lg hover:border-teal">
+        <div class="relative h-44 sm:h-48 md:h-56 overflow-hidden">
+          <img src="services image/Java Programming Complete.jpg" alt="Java Programming" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110">
+          <span class="absolute top-4 left-4 bg-teal text-white py-1.5 px-4 rounded-full text-xs sm:text-sm font-bold">New</span>
+        </div>
+        <div class="p-5 sm:p-6">
+          <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-textprimary dark:text-white mb-3">Java Programming Complete</h3>
+          <p class="text-sm sm:text-base text-textbody dark:text-textmuted mb-4 sm:mb-5">Master Java, Spring Boot, and enterprise application development</p>
+          <div class="flex justify-between items-center border-t-2 border-lightgrey dark:border-darkgrey-light pt-4 sm:pt-5">
+            <span class="text-2xl sm:text-3xl md:text-4xl text-teal font-black">₹5,999</span>
+            <a href="course-details.html?course=java" class="bg-teal text-white py-2 sm:py-2.5 px-4 sm:px-6 rounded-lg font-semibold no-underline transition-all hover:bg-teal-dark hover:-translate-y-1 text-sm sm:text-base">
+              View More
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Card 4 - UI/UX Design -->
+      <div class="bg-white dark:bg-textsecondary rounded-2xl overflow-hidden shadow-lg border border-lightgrey dark:border-darkgrey-light transition-all duration-300 hover:-translate-y-3 hover:shadow-purple-lg hover:border-purple">
+        <div class="relative h-44 sm:h-48 md:h-56 overflow-hidden">
+          <img src="services image/ux masterclass.jpg" alt="UI/UX Design" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110">
+          <span class="absolute top-4 left-4 bg-rose-500 text-white py-1.5 px-4 rounded-full text-xs sm:text-sm font-bold">Trending</span>
+        </div>
+        <div class="p-5 sm:p-6">
+          <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-textprimary dark:text-white mb-3">UI/UX Design Complete</h3>
+          <p class="text-sm sm:text-base text-textbody dark:text-textmuted mb-4 sm:mb-5">Master Figma, Adobe XD, user research, and design thinking</p>
+          <div class="flex justify-between items-center border-t-2 border-lightgrey dark:border-darkgrey-light pt-4 sm:pt-5">
+            <span class="text-2xl sm:text-3xl md:text-4xl text-purple font-black">₹3,999</span>
+            <a href="course-details.html?course=uiux" class="bg-purple text-white py-2 sm:py-2.5 px-4 sm:px-6 rounded-lg font-semibold no-underline transition-all hover:bg-purple-dark hover:-translate-y-1 text-sm sm:text-base">
+              View More
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Card 5 - Graphic Design -->
+      <div class="bg-white dark:bg-textsecondary rounded-2xl overflow-hidden shadow-lg border border-lightgrey dark:border-darkgrey-light transition-all duration-300 hover:-translate-y-3 hover:shadow-teal-lg hover:border-teal">
+        <div class="relative h-44 sm:h-48 md:h-56 overflow-hidden">
+          <img src="services image/Graphic Design Pro.jpg" alt="Graphic Design" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110">
+          <span class="absolute top-4 left-4 bg-teal text-white py-1.5 px-4 rounded-full text-xs sm:text-sm font-bold">Popular</span>
+        </div>
+        <div class="p-5 sm:p-6">
+          <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-textprimary dark:text-white mb-3">Graphic Design Fundamentals</h3>
+          <p class="text-sm sm:text-base text-textbody dark:text-textmuted mb-4 sm:mb-5">Learn Photoshop, Illustrator, and create professional designs</p>
+          <div class="flex justify-between items-center border-t-2 border-lightgrey dark:border-darkgrey-light pt-4 sm:pt-5">
+            <span class="text-2xl sm:text-3xl md:text-4xl text-teal font-black">₹3,499</span>
+            <a href="course-details.html?course=graphic" class="bg-teal text-white py-2 sm:py-2.5 px-4 sm:px-6 rounded-lg font-semibold no-underline transition-all hover:bg-teal-dark hover:-translate-y-1 text-sm sm:text-base">
+              View More
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course Card 6 - Motion Graphics -->
+      <div class="bg-white dark:bg-textsecondary rounded-2xl overflow-hidden shadow-lg border border-lightgrey dark:border-darkgrey-light transition-all duration-300 hover:-translate-y-3 hover:shadow-purple-lg hover:border-purple">
+        <div class="relative h-44 sm:h-48 md:h-56 overflow-hidden">
+          <img src="services image/Motion Graphics & Animation.jpg" alt="Motion Graphics" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110">
+          <span class="absolute top-4 left-4 bg-purple text-white py-1.5 px-4 rounded-full text-xs sm:text-sm font-bold">Advanced</span>
+        </div>
+        <div class="p-5 sm:p-6">
+          <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-textprimary dark:text-white mb-3">Motion Graphics Animation</h3>
+          <p class="text-sm sm:text-base text-textbody dark:text-textmuted mb-4 sm:mb-5">Create engaging animations with After Effects and Cinema 4D</p>
+          <div class="flex justify-between items-center border-t-2 border-lightgrey dark:border-darkgrey-light pt-4 sm:pt-5">
+            <span class="text-2xl sm:text-3xl md:text-4xl text-purple font-black">₹4,999</span>
+            <a href="course-details.html?course=motion" class="bg-purple text-white py-2 sm:py-2.5 px-4 sm:px-6 rounded-lg font-semibold no-underline transition-all hover:bg-purple-dark hover:-translate-y-1 text-sm sm:text-base">
+              View More
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- View All Courses Button -->
+    <div class="text-center mt-10 md:mt-14">
+      <a href="courses.html" class="inline-flex items-center gap-3 bg-gradient-to-r from-purple to-teal text-white py-4 px-8 rounded-full text-base md:text-lg font-bold no-underline transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+        <span>View All Courses</span>
+        <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== WHY CHOOSE US SECTION ========== -->
+  <section class="py-12 md:py-16 lg:py-20 px-4 md:px-6 lg:px-12 bg-white dark:bg-darkgrey-light">
+    <div class="max-w-[1400px] mx-auto">
+      <h2 class="section-title text-center text-2xl md:text-4xl lg:text-5xl mb-3 md:mb-4 text-textprimary dark:text-white font-black relative inline-block left-1/2 -translate-x-1/2">
+        Why Choose Growwpark?
+      </h2>
+      <p class="text-center text-textmuted dark:text-textmuted text-sm md:text-base lg:text-xl mb-8 md:mb-12 lg:mb-14 max-w-3xl mx-auto mt-4 md:mt-6 px-4">
+        We provide the best learning experience with cutting-edge technology
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        
+        <!-- Feature 1 -->
+        <div class="bg-white dark:bg-textsecondary p-6 md:p-8 rounded-2xl border-2 border-lightgrey dark:border-darkgrey-light transition-all duration-300 hover:-translate-y-3 hover:shadow-teal-lg hover:border-teal">
+          <div class="w-14 h-14 md:w-16 md:h-16 bg-teal/10 rounded-xl flex items-center justify-center mb-4 md:mb-6">
+            <i class="fas fa-chalkboard-teacher text-2xl md:text-3xl text-teal"></i>
+          </div>
+          <h3 class="text-xl md:text-2xl font-bold text-textprimary dark:text-white mb-3">Expert Instructors</h3>
+          <p class="text-sm md:text-base text-textbody dark:text-textmuted leading-relaxed">
+            Learn from industry professionals with years of real-world experience
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="bg-white dark:bg-textsecondary p-6 md:p-8 rounded-2xl border-2 border-lightgrey dark:border-darkgrey-light transition-all duration-300 hover:-translate-y-3 hover:shadow-purple-lg hover:border-purple">
+          <div class="w-14 h-14 md:w-16 md:h-16 bg-purple/10 rounded-xl flex items-center justify-center mb-4 md:mb-6">
+            <i class="fas fa-laptop-code text-2xl md:text-3xl text-purple"></i>
+          </div>
+          <h3 class="text-xl md:text-2xl font-bold text-textprimary dark:text-white mb-3">Hands-On Projects</h3>
+          <p class="text-sm md:text-base text-textbody dark:text-textmuted leading-relaxed">
+            Build real-world projects and add them to your professional portfolio
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="bg-white dark:bg-textsecondary p-6 md:p-8 rounded-2xl border-2 border-lightgrey dark:border-darkgrey-light transition-all duration-300 hover:-translate-y-3 hover:shadow-teal-lg hover:border-teal">
+          <div class="w-14 h-14 md:w-16 md:h-16 bg-teal/10 rounded-xl flex items-center justify-center mb-4 md:mb-6">
+            <i class="fas fa-certificate text-2xl md:text-3xl text-teal"></i>
+          </div>
+          <h3 class="text-xl md:text-2xl font-bold text-textprimary dark:text-white mb-3">Verified Certificates</h3>
+          <p class="text-sm md:text-base text-textbody dark:text-textmuted leading-relaxed">
+            Earn industry-recognized certificates to boost your career prospects
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="bg-white dark:bg-textsecondary p-6 md:p-8 rounded-2xl border-2 border-lightgrey dark:border-darkgrey-light transition-all duration-300 hover:-translate-y-3 hover:shadow-purple-lg hover:border-purple">
+          <div class="w-14 h-14 md:w-16 md:h-16 bg-purple/10 rounded-xl flex items-center justify-center mb-4 md:mb-6">
+            <i class="fas fa-users text-2xl md:text-3xl text-purple"></i>
+          </div>
+          <h3 class="text-xl md:text-2xl font-bold text-textprimary dark:text-white mb-3">Community Support</h3>
+          <p class="text-sm md:text-base text-textbody dark:text-textmuted leading-relaxed">
+            Join a vibrant community of learners and get help whenever you need
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="bg-white dark:bg-textsecondary p-6 md:p-8 rounded-2xl border-2 border-lightgrey dark:border-darkgrey-light transition-all duration-300 hover:-translate-y-3 hover:shadow-teal-lg hover:border-teal">
+          <div class="w-14 h-14 md:w-16 md:h-16 bg-teal/10 rounded-xl flex items-center justify-center mb-4 md:mb-6">
+            <i class="fas fa-infinity text-2xl md:text-3xl text-teal"></i>
+          </div>
+          <h3 class="text-xl md:text-2xl font-bold text-textprimary dark:text-white mb-3">Lifetime Access</h3>
+          <p class="text-sm md:text-base text-textbody dark:text-textmuted leading-relaxed">
+            Get unlimited access to all course materials and future updates
+          </p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="bg-white dark:bg-textsecondary p-6 md:p-8 rounded-2xl border-2 border-lightgrey dark:border-darkgrey-light transition-all duration-300 hover:-translate-y-3 hover:shadow-purple-lg hover:border-purple">
+          <div class="w-14 h-14 md:w-16 md:h-16 bg-purple/10 rounded-xl flex items-center justify-center mb-4 md:mb-6">
+            <i class="fas fa-mobile-alt text-2xl md:text-3xl text-purple"></i>
+          </div>
+          <h3 class="text-xl md:text-2xl font-bold text-textprimary dark:text-white mb-3">Learn Anywhere</h3>
+          <p class="text-sm md:text-base text-textbody dark:text-textmuted leading-relaxed">
+            Access courses on any device - desktop, tablet, or mobile
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 24/7 SUPPORT SECTION ========== -->
+  <section class="relative py-16 md:py-20 lg:py-24 px-4 md:px-6 lg:px-12 overflow-hidden">
+    <!-- Background Image -->
+    <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('herosection images/24-7.jpg');"></div>
+    
+    <!-- Overlay -->
+    <div class="support-overlay absolute inset-0"></div>
+    
+    <!-- Content -->
+    <div class="relative z-10 max-w-[1400px] mx-auto">
+      <div class="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
+        
+        <!-- LEFT CONTENT -->
+        <div class="text-white">
+          <span class="inline-block bg-teal/20 backdrop-blur-sm text-teal border-2 border-teal/50 py-2 px-5 rounded-full text-xs md:text-sm font-bold mb-4 md:mb-6">
+            <i class="fas fa-headset mr-2"></i>ALWAYS HERE FOR YOU
+          </span>
+          
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-black mb-4 md:mb-6 leading-tight">
+            24/7 Expert Support
+          </h2>
+          
+          <p class="text-base md:text-lg lg:text-xl mb-6 md:mb-8 text-gray-200 leading-relaxed">
+            Get instant help whenever you need it. Our dedicated support team is available round the clock to assist you with any questions or technical issues.
+          </p>
+
+          <div class="space-y-4 md:space-y-5 mb-6 md:mb-8">
+            <div class="flex items-start gap-3 md:gap-4">
+              <div class="w-10 h-10 md:w-12 md:h-12 bg-teal rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-comments text-white text-lg md:text-xl"></i>
+              </div>
+              <div>
+                <h4 class="text-lg md:text-xl font-bold mb-1 md:mb-2">Live Chat Support</h4>
+                <p class="text-sm md:text-base text-gray-300">Get instant responses from our support team via live chat</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 md:gap-4">
+              <div class="w-10 h-10 md:w-12 md:h-12 bg-purple rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-envelope text-white text-lg md:text-xl"></i>
+              </div>
+              <div>
+                <h4 class="text-lg md:text-xl font-bold mb-1 md:mb-2">Email Support</h4>
+                <p class="text-sm md:text-base text-gray-300">Send us your queries and get detailed responses within hours</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 md:gap-4">
+              <div class="w-10 h-10 md:w-12 md:h-12 bg-teal rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-phone-alt text-white text-lg md:text-xl"></i>
+              </div>
+              <div>
+                <h4 class="text-lg md:text-xl font-bold mb-1 md:mb-2">Phone Support</h4>
+                <p class="text-sm md:text-base text-gray-300">Speak directly with our experts for immediate assistance</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="contact.html" class="inline-flex items-center gap-3 bg-teal text-white py-3 md:py-4 px-6 md:px-8 rounded-full text-sm md:text-base font-bold no-underline transition-all duration-300 hover:bg-teal-dark hover:scale-105 hover:shadow-teal-lg">
+            <i class="fas fa-paper-plane"></i>
+            <span>Contact Support</span>
+          </a>
+        </div>
+
+        <!-- RIGHT IMAGE/STATS -->
+        <div class="hidden lg:block">
+          <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 md:p-8 border-2 border-white/20">
+            <div class="grid grid-cols-2 gap-4 md:gap-6">
+              <div class="text-center bg-teal/20 backdrop-blur-sm p-4 md:p-6 rounded-xl border border-teal/30">
+                <div class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-2">99%</div>
+                <p class="text-xs md:text-sm text-gray-200 font-semibold">Satisfaction Rate</p>
+              </div>
+              <div class="text-center bg-purple/20 backdrop-blur-sm p-4 md:p-6 rounded-xl border border-purple/30">
+                <div class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-2">&lt;5m</div>
+                <p class="text-xs md:text-sm text-gray-200 font-semibold">Response Time</p>
+              </div>
+              <div class="text-center bg-teal/20 backdrop-blur-sm p-4 md:p-6 rounded-xl border border-teal/30">
+                <div class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-2">50K+</div>
+                <p class="text-xs md:text-sm text-gray-200 font-semibold">Happy Students</p>
+              </div>
+              <div class="text-center bg-purple/20 backdrop-blur-sm p-4 md:p-6 rounded-xl border border-purple/30">
+                <div class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-2">24/7</div>
+                <p class="text-xs md:text-sm text-gray-200 font-semibold">Always Available</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="bg-white dark:bg-darkgrey text-textprimary dark:text-textmuted py-8 md:py-12 lg:py-20 px-4 md:px-6 lg:px-8 border-t border-lightgrey dark:border-darkgrey-light">
+    <div class="max-w-[1400px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 lg:gap-12">
+      
+      <!-- Column 1: About -->
+      <div>
+        <div class="flex items-center gap-2 mb-4 md:mb-6">
+         
+          <div>
+            <div class="text-xl md:text-2xl font-black text-textprimary dark:text-white leading-tight">Growwpark</div>
+            <div class="text-purple text-xs font-semibold">EduTech</div>
+          </div>
+        </div>
+        <p class="text-textbody dark:text-textmuted text-sm md:text-base mb-4 md:mb-6 leading-relaxed">
+          Your trusted partner for exceptional educational experiences since 2015. Building futures one course at a time.
+        </p>
+        <div class="flex gap-3">
+          <a href="#" class="w-10 h-10 md:w-12 md:h-12 bg-teal/10 rounded-lg flex items-center justify-center text-teal text-base md:text-lg no-underline border-2 border-teal/30 transition-all hover:bg-teal hover:text-white hover:-translate-y-1 hover:border-teal">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="#" class="w-10 h-10 md:w-12 md:h-12 bg-purple/10 rounded-lg flex items-center justify-center text-purple text-base md:text-lg no-underline border-2 border-purple/30 transition-all hover:bg-purple hover:text-white hover:-translate-y-1 hover:border-purple">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="#" class="w-10 h-10 md:w-12 md:h-12 bg-teal/10 rounded-lg flex items-center justify-center text-teal text-base md:text-lg no-underline border-2 border-teal/30 transition-all hover:bg-teal hover:text-white hover:-translate-y-1 hover:border-teal">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a href="#" class="w-10 h-10 md:w-12 md:h-12 bg-purple/10 rounded-lg flex items-center justify-center text-purple text-base md:text-lg no-underline border-2 border-purple/30 transition-all hover:bg-purple hover:text-white hover:-translate-y-1 hover:border-purple">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div>
+        <h3 class="text-lg md:text-xl lg:text-2xl mb-4 md:mb-6 font-bold text-purple">Quick Links</h3>
+        <ul class="list-none space-y-2 md:space-y-3">
+          <li><a href="about.html" class="text-textbody dark:text-textmuted text-sm md:text-base no-underline transition-all hover:text-teal hover:pl-2">About</a></li>
+          <li><a href="courses.html" class="text-textbody dark:text-textmuted text-sm md:text-base no-underline transition-all hover:text-teal hover:pl-2">Courses</a></li>
+          <li><a href="pricing.html" class="text-textbody dark:text-textmuted text-sm md:text-base no-underline transition-all hover:text-teal hover:pl-2">Pricing</a></li>
+          <li><a href="blog.html" class="text-textbody dark:text-textmuted text-sm md:text-base no-underline transition-all hover:text-teal hover:pl-2">Blog</a></li>
+          <li><a href="faq.html" class="text-textbody dark:text-textmuted text-sm md:text-base no-underline transition-all hover:text-teal hover:pl-2">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Contact -->
+      <div>
+        <h3 class="text-lg md:text-xl lg:text-2xl mb-4 md:mb-6 font-bold text-purple">Contact</h3>
+        <div class="space-y-3 md:space-y-4 text-textbody dark:text-textmuted">
+          <div class="flex gap-3 items-start">
+            <div class="w-10 h-10 rounded-lg bg-teal flex-shrink-0 flex items-center justify-center text-white">
+              <i class="fas fa-phone text-sm"></i>
+            </div>
+            <div class="text-sm md:text-base">
+              <p class="font-semibold text-textprimary dark:text-white">+1800-459-890</p>
+              <p class="text-xs md:text-sm text-textmuted">Mon - Sat, 9am - 7pm</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start">
+            <div class="w-10 h-10 rounded-lg bg-teal flex-shrink-0 flex items-center justify-center text-white">
+              <i class="fas fa-envelope text-sm"></i>
+            </div>
+            <div class="text-sm md:text-base">
+              <p class="font-semibold text-textprimary dark:text-white">support@growwpark.com</p>
+              <p class="text-xs md:text-sm text-textmuted">We reply within 24 hours</p>
+            </div>   
+          </div>
+          <div class="flex gap-3 items-start">
+            <div class="w-10 h-10 rounded-lg bg-teal flex-shrink-0 flex items-center justify-center text-white">
+              <i class="fas fa-location-dot text-sm"></i>
+            </div>
+            <div class="text-sm md:text-base">
+              <p class="font-semibold text-textprimary dark:text-white">Chennai, India</p>
+              <p class="text-xs md:text-sm text-textmuted">Remote‑first team</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 4: Newsletter -->
+      <div>
+        <h3 class="text-lg md:text-xl lg:text-2xl mb-4 md:mb-6 font-bold text-purple">Stay Updated</h3>
+        <p class="text-textbody dark:text-textmuted text-sm md:text-base mb-4 leading-relaxed">
+          Subscribe to get the latest course launches, offers, and career tips.
+        </p>
+        <form class="space-y-3">
+          <input type="email"
+                 placeholder="Enter your email"
+                 class="w-full px-4 py-3 rounded-lg bg-offwhite dark:bg-textsecondary border-2 border-lightgrey dark:border-darkgrey-light text-textprimary dark:text-white placeholder:text-textmuted focus:outline-none focus:border-teal text-sm md:text-base transition-all" />
+          <button type="submit"
+                  class="w-full px-5 py-3 rounded-lg bg-teal text-white font-bold text-sm md:text-base hover:bg-teal-dark transition-all duration-300 hover:scale-105 hover:shadow-teal flex items-center justify-center gap-2">
+            <i class="fas fa-paper-plane"></i>
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="max-w-[1400px] mx-auto mt-8 md:mt-12 pt-6 md:pt-8 border-t border-lightgrey dark:border-darkgrey-light text-center">
+      <p class="text-textmuted text-xs md:text-sm">
+        © 2015‑2025 Growwpark EduTech. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    // ===== ACTIVE PAGE DETECTION =====
+    function setActivePage() {
+      const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+      
+      // Remove all active classes first
+      document.querySelectorAll('.nav-link, .mobile-dropdown-toggle, .dropdown-menu a').forEach(el => {
+        el.classList.remove('active');
+      });
+      
+      // Set active for nav links
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const href = link.getAttribute('href');
+        const page = link.getAttribute('data-page');
+        
+        if (href === currentPage || 
+            (currentPage === 'index.html' && page === 'home') ||
+            (currentPage === '' && page === 'home')) {
+          link.classList.add('active');
+        }
+      });
+      
+      // Set active for mobile dropdown toggles
+      document.querySelectorAll('.mobile-dropdown-toggle').forEach(toggle => {
+        const page = toggle.getAttribute('data-page');
+        
+        if ((currentPage === 'index.html' && page === 'home') ||
+            (currentPage === '' && page === 'home')) {
+          toggle.classList.add('active');
+        }
+      });
+      
+      // Set active for dropdown menu items
+      document.querySelectorAll('.dropdown-menu a').forEach(link => {
+        const href = link.getAttribute('href');
+        
+        if (href === currentPage) {
+          link.classList.add('active');
+          
+          // Also mark parent dropdown as active
+          const parentDropdown = link.closest('.nav-dropdown');
+          if (parentDropdown) {
+            const parentLink = parentDropdown.querySelector('.nav-link');
+            const parentToggle = parentDropdown.querySelector('.mobile-dropdown-toggle');
+            
+            if (parentLink) parentLink.classList.add('active');
+            if (parentToggle) parentToggle.classList.add('active');
+          }
+        }
+      });
+    }
+
+    // Call on page load
+    setActivePage();
+
+    // ===== MOBILE MENU TOGGLE =====
+    const hamburger = document.getElementById('hamburger');
+    const navMenu   = document.getElementById('navMenu');
+    const closeMenu = document.getElementById('closeMenu');
+
+    function closeMobileMenu() {
+      hamburger?.classList.remove('active');
+      navMenu.classList.remove('active');
+      document.body.style.overflow = '';
+      
+      // Close all dropdowns when closing menu
+      document.querySelectorAll('.dropdown-menu').forEach(menu => {
+        menu.classList.remove('active');
+      });
+      document.querySelectorAll('.dropdown-arrow-mobile').forEach(arrow => {
+        arrow.classList.remove('rotated');
+      });
+    }
+
+    function isDesktopLandscape() {
+      return window.innerWidth >= 1367 && window.matchMedia("(orientation: landscape)").matches;
+    }
+
+    hamburger?.addEventListener('click', e => {
+      e.stopPropagation();
+      if (!isDesktopLandscape()) {
+        hamburger.classList.add('active');
+        navMenu.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+
+    closeMenu?.addEventListener('click', e => {
+      e.stopPropagation();
+      closeMobileMenu();
+    });
+
+    // ===== MOBILE DROPDOWN TOGGLE =====
+    document.querySelectorAll('.mobile-dropdown-toggle').forEach(button => {
+      button.addEventListener('click', function() {
+        const targetId = this.getAttribute('data-target');
+        const targetContent = document.getElementById(targetId);
+        const arrow = this.querySelector('.dropdown-arrow-mobile');
+        
+        // Close other dropdowns
+        document.querySelectorAll('.dropdown-menu').forEach(content => {
+          if (content.id !== targetId && content.classList.contains('active')) {
+            content.classList.remove('active');
+            const otherButton = document.querySelector(`[data-target="${content.id}"]`);
+            if (otherButton) {
+              const otherArrow = otherButton.querySelector('.dropdown-arrow-mobile');
+              if (otherArrow) otherArrow.classList.remove('rotated');
+            }
+          }
+        });
+        
+        // Toggle current dropdown
+        targetContent.classList.toggle('active');
+        arrow.classList.toggle('rotated');
+      });
+    });
+
+    // Close mobile menu when clicking dropdown links
+    document.querySelectorAll('.dropdown-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (!isDesktopLandscape()) {
+          closeMobileMenu();
+        }
+      });
+    });
+
+    // Close nav menu when clicking on regular nav links
+    document.querySelectorAll('.nav-item:not(.nav-dropdown) .nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (!isDesktopLandscape()) {
+          closeMobileMenu();
+        }
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      if (isDesktopLandscape()) {
+        hamburger?.classList.remove('active');
+        navMenu.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // ===== DARK MODE =====
+    const darkModeToggle       = document.getElementById('darkModeToggle');
+    const darkModeIcon         = document.getElementById('darkModeIcon');
+    const darkModeToggleMobile = document.getElementById('darkModeToggleMobile');
+    const darkModeIconMobile   = document.getElementById('darkModeIconMobile');
+    const htmlElement          = document.documentElement;
+
+    function setDarkUI(theme) {
+      const isDark = theme === 'dark';
+      htmlElement.classList.toggle('dark', isDark);
+      htmlElement.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+
+      if (isDark) {
+        darkModeIcon?.classList.replace('fa-moon', 'fa-sun');
+        darkModeIconMobile?.classList.replace('fa-moon', 'fa-sun');
+        darkModeToggle?.classList.add('active');
+        darkModeToggleMobile?.classList.add('active');
+      } else {
+        darkModeIcon?.classList.replace('fa-sun', 'fa-moon');
+        darkModeIconMobile?.classList.replace('fa-sun', 'fa-moon');
+        darkModeToggle?.classList.remove('active');
+        darkModeToggleMobile?.classList.remove('active');
+      }
+    }
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    setDarkUI(savedTheme);
+
+    function toggleDarkMode() {
+      const newTheme = htmlElement.classList.contains('dark') ? 'light' : 'dark';
+      setDarkUI(newTheme);
+    }
+
+    darkModeToggle?.addEventListener('click', toggleDarkMode);
+    darkModeToggleMobile?.addEventListener('click', toggleDarkMode);
+
+    // ===== RTL TOGGLE =====
+    const rtlToggle       = document.getElementById('rtlToggle');
+    const rtlToggleMobile = document.getElementById('rtlToggleMobile');
+
+    function setDirUI(direction) {
+      htmlElement.setAttribute('dir', direction);
+      localStorage.setItem('direction', direction);
+      const isRTL = direction === 'rtl';
+      if (isRTL) {
+        rtlToggle?.classList.add('active');
+        rtlToggleMobile?.classList.add('active');
+      } else {
+        rtlToggle?.classList.remove('active');
+        rtlToggleMobile?.classList.remove('active');
+      }
+    }
+
+    const savedDir = localStorage.getItem('direction') || 'ltr';
+    setDirUI(savedDir);
+
+    function toggleDir() {
+      const current = htmlElement.getAttribute('dir') || 'ltr';
+      const next = current === 'rtl' ? 'ltr' : 'rtl';
+      setDirUI(next);
+    }
+
+    rtlToggle?.addEventListener('click', toggleDir);
+    rtlToggleMobile?.addEventListener('click', toggleDir);
+  </script>
+
+</body>
+</html>
